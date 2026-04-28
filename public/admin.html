@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard - GeoVend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">
+        <img class="logo-mark" src="../images/logo.jpeg" alt="GeoVend logo" />
+        GeoVend
+      </a>
+      <nav class="nav-links">
+        <a href="map.html">Discover</a>
+        <a href="customer.html" data-role="customer">Customer</a>
+        <a href="vendor.html" data-role="vendor">Vendor</a>
+        <button class="btn outline" data-role-switch="customer" data-guest>I'm a Customer</button>
+        <button class="btn secondary" data-role-switch="vendor" data-guest>I'm a Vendor</button>
+        <button class="link-button" id="logoutBtn" data-auth>Reset role</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Admin Dashboard</h1>
+        <p class="muted">Approve vendors, monitor orders, handle issues.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card-grid" id="statsGrid"></div>
+
+        <div class="panel">
+          <h3>Vendor approvals</h3>
+          <div class="table" id="vendorsList"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Users</h3>
+          <div class="table" id="usersList"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Orders</h3>
+          <div class="table" id="ordersList"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Issue handling (coming soon)</h3>
+          <p class="muted">Support tickets and escalation workflows will appear here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

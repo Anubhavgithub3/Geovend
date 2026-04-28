@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - GeoVend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true"></span>
+        GeoVend
+      </a>
+      <nav class="nav-links">
+        <a href="map.html">Discover</a>
+        <a href="register.html" data-guest>Register</a>
+        <a href="login.html" data-guest>Login</a>
+        <button class="link-button" id="logoutBtn" data-auth>Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="card" style="max-width: 520px; margin: 0 auto;">
+        <h1>Login</h1>
+        <p class="muted">Access your GeoVend dashboard.</p>
+        <div id="formMessage"></div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required />
+          </div>
+          <button class="btn primary" type="submit">Login</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

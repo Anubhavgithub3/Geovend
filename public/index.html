@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GeoVend - Hyperlocal Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">
+        <img class="logo-mark" src="../images/logo.jpeg" alt="GeoVend logo" />
+        GeoVend
+      </a>
+      <nav class="nav-links">
+        <a href="map.html">Discover</a>
+        <a href="customer.html" data-role="customer">Customer</a>
+        <a href="vendor.html" data-role="vendor">Vendor</a>
+        <button class="link-button" id="logoutBtn" data-auth>Reset role</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-split" id="choose-role">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Hyperlocal commerce control room</p>
+          <h1>Run a neighborhood marketplace in minutes, not months.</h1>
+          <p class="muted">
+            GeoVend gives vendors the tools to set delivery radius, publish products, and fulfill orders while
+            customers discover nearby shops and check out fast.
+          </p>
+          <div class="hero-actions" data-guest>
+            <button class="btn primary" data-role-switch="customer">I'm a Customer</button>
+            <button class="btn secondary" data-role-switch="vendor">I'm a Vendor</button>
+            <a class="btn ghost" href="map.html">Explore vendors</a>
+          </div>
+          <div class="hero-actions" data-auth>
+            <a class="btn primary" href="customer.html" data-role="customer">Go to customer dashboard</a>
+            <a class="btn secondary" href="vendor.html" data-role="vendor">Go to vendor dashboard</a>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <span class="stat-label">Avg pickup time</span>
+              <strong>18 mins</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Radius control</span>
+              <strong>1-10 km</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Delivery fee</span>
+              <strong>Auto-calculated</strong>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="glow-card">
+            <div class="pill">Live vendor ops</div>
+            <h3>Vendor cockpit</h3>
+            <p class="muted">Publish products, tune pricing, and dispatch orders in one view.</p>
+            <div class="mini-grid">
+              <div class="mini-card">
+                <span class="mini-title">Open orders</span>
+                <strong>12</strong>
+              </div>
+              <div class="mini-card">
+                <span class="mini-title">Delivery ready</span>
+                <strong>5</strong>
+              </div>
+              <div class="mini-card">
+                <span class="mini-title">Pickup queue</span>
+                <strong>7</strong>
+              </div>
+            </div>
+          </div>
+          <div class="glow-card dark">
+            <div class="pill">Customer flow</div>
+            <h3>One-tap checkout</h3>
+            <p class="muted">Pick a nearby shop, fill your cart, and choose delivery or pickup.</p>
+            <div class="signal-stack">
+              <span>Delivery ETA 25 min</span>
+              <span>Pickup ETA 12 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container feature-grid">
+        <div class="feature-card">
+          <h3>Radius-first discovery</h3>
+          <p class="muted">Only show shops that can serve customers in minutes, not hours.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Flexible fulfillment</h3>
+          <p class="muted">Enable delivery, pickup, or both with per-500m pricing.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Cart to order in one flow</h3>
+          <p class="muted">Customers build a cart and checkout without any account friction.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-intro">
+      <div class="container split-grid">
+        <div>
+          <p class="eyebrow">Platform overview</p>
+          <h2>Designing for real local operations</h2>
+          <p class="muted">
+            GeoVend helps vendors decide how far to deliver, what to stock, and how to keep orders on time.
+            Customers see only vendors that can actually serve them, so every order stays local and fast.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="vendor.html">Open vendor workspace</a>
+            <a class="btn outline" href="customer.html">Browse as customer</a>
+          </div>
+        </div>
+        <div class="card-stack">
+          <div class="stack-card">
+            <h3>Vendor control</h3>
+            <p class="muted">Delivery radius, pickup toggles, and fee per 500m.</p>
+          </div>
+          <div class="stack-card">
+            <h3>Customer clarity</h3>
+            <p class="muted">Transparent fees, live ETAs, and instant cart checkout.</p>
+          </div>
+          <div class="stack-card">
+            <h3>Order rhythm</h3>
+            <p class="muted">Pack, ready, and deliver with a single status update.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Demo catalog</p>
+            <h2>Products that feel neighborhood-ready</h2>
+          </div>
+          <p class="muted">A quick demo set to show how listings, inventory, and pricing look on GeoVend.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="demo-thumb thumb-tea"></div>
+            <div class="product-body">
+              <h3>Masala Chai Kit</h3>
+              <p class="muted">Loose leaf chai blend, 10 servings.</p>
+              <div class="product-meta">
+                <span class="badge">Grocery</span>
+                <strong>Rs 220</strong>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="demo-thumb thumb-snack"></div>
+            <div class="product-body">
+              <h3>Evening Snack Box</h3>
+              <p class="muted">Samosa + chutney + lemon soda bundle.</p>
+              <div class="product-meta">
+                <span class="badge">Food stalls</span>
+                <strong>Rs 180</strong>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="demo-thumb thumb-repair"></div>
+            <div class="product-body">
+              <h3>Quick Fix Toolkit</h3>
+              <p class="muted">Screws, wrench, and cable pack for repairs.</p>
+              <div class="product-meta">
+                <span class="badge">Repair shops</span>
+                <strong>Rs 340</strong>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="demo-thumb thumb-pharma"></div>
+            <div class="product-body">
+              <h3>Daily Wellness Pack</h3>
+              <p class="muted">Vitamins, sanitizer, and care essentials.</p>
+              <div class="product-meta">
+                <span class="badge">Pharmacies</span>
+                <strong>Rs 520</strong>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="demo-thumb thumb-salon"></div>
+            <div class="product-body">
+              <h3>Salon Home Kit</h3>
+              <p class="muted">Hair mask, serum, and travel brush.</p>
+              <div class="product-meta">
+                <span class="badge">Salons</span>
+                <strong>Rs 450</strong>
+              </div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="demo-thumb thumb-grocery"></div>
+            <div class="product-body">
+              <h3>Fresh Veggie Crate</h3>
+              <p class="muted">Seasonal greens from nearby vendors.</p>
+              <div class="product-meta">
+                <span class="badge">Grocery</span>
+                <strong>Rs 300</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-grid">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>A full marketplace in three steps</h2>
+          <p class="muted">From onboarding to checkout, GeoVend keeps every step focused on local speed.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-step">
+            <span class="step-number">01</span>
+            <div>
+              <h3>Set your storefront</h3>
+              <p class="muted">Vendors add their location, radius, and pricing rules.</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <span class="step-number">02</span>
+            <div>
+              <h3>List the essentials</h3>
+              <p class="muted">Upload products, stock, and instant availability updates.</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <span class="step-number">03</span>
+            <div>
+              <h3>Deliver or pickup</h3>
+              <p class="muted">Customers check out fast, vendors fulfill with clear status cues.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Outcomes</p>
+            <h2>Built to keep local commerce moving</h2>
+          </div>
+          <p class="muted">A single system that keeps vendors visible, customers happy, and orders on time.</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <h3>2.3x</h3>
+            <p class="muted">Faster delivery decisioning with radius rules.</p>
+          </div>
+          <div class="stat-card">
+            <h3>42%</h3>
+            <p class="muted">Lower cart drop-off via one-step checkout.</p>
+          </div>
+          <div class="stat-card">
+            <h3>18 min</h3>
+            <p class="muted">Average pickup readiness in pilot zones.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">What teams say</p>
+            <h2>Neighborhood feedback, real impact</h2>
+          </div>
+          <p class="muted">Sample testimonials to illustrate the journey for vendors and customers.</p>
+        </div>
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <p>"We adjusted delivery radius and got rid of late orders in two days."</p>
+            <span class="muted">Meera, Grocery Vendor</span>
+          </div>
+          <div class="testimonial-card">
+            <p>"The cart flow feels like a fast checkout without logging in every time."</p>
+            <span class="muted">Ravi, Customer</span>
+          </div>
+          <div class="testimonial-card">
+            <p>"Order statuses keep our team aligned from packing to pickup."</p>
+            <span class="muted">Aarav, Food Stall Operator</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-grid">
+        <div>
+          <p class="eyebrow">FAQ</p>
+          <h2>Answers for a quick start</h2>
+          <p class="muted">Need help? These are the most common setup questions.</p>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-card">
+            <h3>Do I need accounts?</h3>
+            <p class="muted">No. This demo uses role switch buttons and a simple session flow.</p>
+          </div>
+          <div class="faq-card">
+            <h3>How is delivery priced?</h3>
+            <p class="muted">Vendors set a fee per 500 meters and GeoVend calculates totals.</p>
+          </div>
+          <div class="faq-card">
+            <h3>Can customers do pickup?</h3>
+            <p class="muted">Yes. Vendors can enable pickup only, delivery only, or both.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="container cta-card">
+        <div>
+          <h2>Start a local marketplace today</h2>
+          <p class="muted">Switch roles to experience both vendor control and customer checkout.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn primary" data-role-switch="vendor">Run a vendor demo</button>
+          <button class="btn secondary" data-role-switch="customer">Shop as customer</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>GeoVend</h3>
+        <p class="muted">A hyperlocal commerce platform for vendors and customers.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="map.html">Map discovery</a>
+        <a href="vendor.html">Vendor workspace</a>
+        <a href="customer.html">Customer flow</a>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <a href="#choose-role">Role switch</a>
+        <a href="vendor-profile.html">Vendor profile</a>
+        <a href="customer.html">Orders</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p class="muted">demo@geovend.local</p>
+        <p class="muted">Bangalore, IN</p>
+      </div>
+    </div>
+    <div class="container footer-note">GeoVend demo landing page for hyperlocal commerce workflows.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

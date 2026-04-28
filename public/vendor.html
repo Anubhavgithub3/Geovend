@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vendor Dashboard - GeoVend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">
+        <img class="logo-mark" src="../images/logo.jpeg" alt="GeoVend logo" />
+        GeoVend
+      </a>
+      <nav class="nav-links">
+        <a href="map.html">Discover</a>
+        <a href="customer.html" data-role="customer">Customer</a>
+        <a href="vendor.html" data-role="vendor">Vendor</a>
+        <button class="btn outline" data-role-switch="customer" data-guest>I'm a Customer</button>
+        <button class="btn secondary" data-role-switch="vendor" data-guest>I'm a Vendor</button>
+        <button class="link-button" id="logoutBtn" data-auth>Reset role</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Vendor Dashboard</h1>
+        <p class="muted">Control your radius, delivery settings, products, and orders.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Shop profile</h3>
+              <p class="muted" id="profileStatus"></p>
+            </div>
+            <div class="badge" id="approvalStatus">Pending</div>
+          </div>
+          <div class="list-item">
+            <div>
+              <strong>Profile views</strong>
+              <p class="muted">Total storefront visits</p>
+            </div>
+            <span id="profileViews">0</span>
+          </div>
+          <div id="vendorMessage"></div>
+          <form id="vendorForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="shopName">Shop name</label>
+                <input id="shopName" name="shopName" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                  <option value="">Select category</option>
+                  <option value="Grocery">Grocery</option>
+                  <option value="Food stalls">Food stalls</option>
+                  <option value="Repair shops">Repair shops</option>
+                  <option value="Pharmacies">Pharmacies</option>
+                  <option value="Salons">Salons</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="address">Address</label>
+                <input id="address" name="address" type="text" />
+              </div>
+              <div class="form-group">
+                <label for="contactNumber">Phone number</label>
+                <input id="contactNumber" name="contactNumber" type="text" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="lat">Latitude</label>
+                <input id="lat" name="lat" type="number" step="any" />
+              </div>
+              <div class="form-group">
+                <label for="lng">Longitude</label>
+                <input id="lng" name="lng" type="number" step="any" />
+              </div>
+              <button class="btn outline" type="button" id="vendorLocateBtn">Use my location</button>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="serviceRadiusKm">Service radius (km)</label>
+                <input id="serviceRadiusKm" name="serviceRadiusKm" type="range" min="1" max="10" step="0.5" value="3" />
+                <span class="muted" id="radiusValue">3 km</span>
+              </div>
+              <div class="form-group">
+                <label for="deliveryFeePer500m">Fee per 500m</label>
+                <input id="deliveryFeePer500m" name="deliveryFeePer500m" type="number" min="0" value="10" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label class="switch">
+                <input id="deliveryEnabled" name="deliveryEnabled" type="checkbox" checked />
+                Delivery enabled
+              </label>
+              <label class="switch">
+                <input id="pickupEnabled" name="pickupEnabled" type="checkbox" checked />
+                Pickup enabled
+              </label>
+            </div>
+            <div class="form-group">
+              <label for="openingHours">Opening hours</label>
+              <input id="openingHours" name="openingHours" type="text" />
+            </div>
+            <div class="form-group">
+              <label for="description">Description</label>
+              <textarea id="description" name="description" rows="3"></textarea>
+            </div>
+            <button class="btn primary" type="submit">Save profile</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Products and stock</h3>
+              <p class="muted">Update listings and inventory.</p>
+            </div>
+          </div>
+          <div id="productMessage"></div>
+          <form id="productForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Product name</label>
+                <input id="name" name="name" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="productCategory">Category</label>
+                <select id="productCategory" name="category" required>
+                  <option value="">Select category</option>
+                  <option value="Grocery">Grocery</option>
+                  <option value="Food stalls">Food stalls</option>
+                  <option value="Repair shops">Repair shops</option>
+                  <option value="Pharmacies">Pharmacies</option>
+                  <option value="Salons">Salons</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="price">Price</label>
+                <input id="price" name="price" type="number" required />
+              </div>
+              <div class="form-group">
+                <label for="stock">Stock</label>
+                <input id="stock" name="stock" type="number" min="0" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="productDescription">Description</label>
+              <textarea id="productDescription" name="description" rows="2"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="image">Upload image</label>
+                <input id="image" name="image" type="file" />
+              </div>
+              <div class="form-group">
+                <label for="imageUrl">Or image URL</label>
+                <input id="imageUrl" name="imageUrl" type="text" />
+              </div>
+            </div>
+            <button class="btn secondary" type="submit">Save product</button>
+          </form>
+          <div class="table" id="productsList"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Order operations</h3>
+          <div class="table" id="ordersList"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Customer inquiries</h3>
+          <div class="list" id="inquiriesList"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Analytics (coming soon)</h3>
+          <p class="muted">Sales trends, peak times, and fulfillment insights will appear here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="vendor.js"></script>
+</body>
+</html>

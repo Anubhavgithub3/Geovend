@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer Dashboard - GeoVend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">
+        <img class="logo-mark" src="../images/logo.jpeg" alt="GeoVend logo" />
+        GeoVend
+      </a>
+      <nav class="nav-links">
+        <a href="map.html">Discover</a>
+        <a href="customer.html" data-role="customer">Customer</a>
+        <a href="vendor.html" data-role="vendor">Vendor</a>
+        <button class="btn outline" data-role-switch="customer" data-guest>I'm a Customer</button>
+        <button class="btn secondary" data-role-switch="vendor" data-guest>I'm a Vendor</button>
+        <button class="link-button" id="logoutBtn" data-auth>Reset role</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Customer Dashboard</h1>
+        <p class="muted">Discover vendors within service radius and track orders.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Discovery filters</h3>
+              <p class="muted">Use your location for accurate radius matching.</p>
+            </div>
+            <button class="btn outline" id="locationBtn">Use my location</button>
+          </div>
+          <p class="muted" id="locationStatus"></p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="searchInput">Search vendors</label>
+              <input id="searchInput" type="text" placeholder="Search by name" />
+            </div>
+            <div class="form-group">
+              <label for="categorySelect">Category</label>
+              <select id="categorySelect">
+                <option value="all">All categories</option>
+                <option value="Grocery">Grocery</option>
+                <option value="Food stalls">Food stalls</option>
+                <option value="Repair shops">Repair shops</option>
+                <option value="Pharmacies">Pharmacies</option>
+                <option value="Salons">Salons</option>
+              </select>
+            </div>
+            <button class="btn primary" id="searchBtn">Search</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Nearby vendors</h3>
+          <div class="card-grid" id="vendorList"></div>
+        </div>
+
+        <div class="panel">
+          <h3>My orders</h3>
+          <div class="table" id="ordersList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="customer.js"></script>
+</body>
+</html>
